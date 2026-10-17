@@ -1,8 +1,4 @@
-<?php
-// include class and start session
-
-
-
+<?php 
 // include class file
 require_once "includes/class_contact.php";
 
