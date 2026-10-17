@@ -1,6 +1,5 @@
 
 <?php
-
 $name = trim($_POST['name'] ?? '');
 $email = trim($_POST['email'] ?? '');
 $phoneType = $_POST['phone-type'] ?? '';
@@ -10,46 +9,60 @@ $ext = trim($_POST['ext'] ?? '');
 $contactType = $_POST['contact-type'] ?? [];
 
 $errors = [];
+
 if (isset($_POST['submit'])) {
-// - Check that name is not empty
-    if (empty($name)) {
+    // Validate name
+    if ($name === '') {
         $errors['name'] = 'Please enter a name.';
     }
-// - Check that email is not empty and is valid using filter_var().
-    if (empty($email)) {
-// - Add errors to $errors when validation fails.
-         $errors['email'] = 'Please enter a valid email address.';} 
-       elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+
+    // Validate email
+    if ($email === '' || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
         $errors['email'] = 'Please enter a valid email address.';
-       }
-}
- if (empty($errors)) {
-    require_once 'includes/library.php';
-    $pdo = connectdb();
- }
-// - Only create a phone number if area code and phone are provided.
-$formattedPhone = '';
-if (!empty($areaCode) && !empty($phone)) {
-    $formattedPhone = "($areaCode) $phone";
-}
-$formattedPhoneWithExt = $formattedPhone;
-// - If an extension is provided, append it with a comma.
-if (!empty($ext)) {
-    $formattedPhoneWithExt .= ", Ext. $ext";
-}
-// - Convert the contact-type array into a comma-separated string.
-$contactTypeString = implode(', ', $contactType);
-require_once 'includes/library.php';
-$pdo = connectdb();
-$sql = "INSERT INTO cois3430_lab_contacts
-        (name, email, phoneType, phone, contactType, dateAdded)
-        VALUES (:name, :email, :phoneType, :phone, :contactType, NOW())";
-        // TODO 7: Prepare and execute the statement using PDO.
+    }
+
+    // Only save if validation passes
+    if (empty($errors)) {
+        require_once 'includes/library.php';
+        $pdo = connectdb();
+
+        // Format phone number
+        $formattedPhone = '';
+        if ($areaCode !== '' && $phone !== '') {
+            $formattedPhone = "($areaCode) $phone";
+        } elseif ($phone !== '') {
+            $formattedPhone = $phone;
+        }
+
+        if ($ext !== '') {
+            $formattedPhone .= ", Ext. $ext";
+        }
+
+        // Convert contact types to a string
+        $contactTypeString = implode(', ', $contactType);
+
+        // Insert the contact into the database
+        $sql = "INSERT INTO cois3430_lab_contacts
+                (name, email, phoneType, phone, contactType, dateAdded)
+                VALUES (:name, :email, :phoneType, :phone, :contactType, NOW())";
+
         $stmt = $pdo->prepare($sql);
-        // edirect back to address.php and exit 
-    header('Location: address.php');
-    exit;
+        $stmt->execute([
+            ':name' => $name,
+            ':email' => $email,
+            ':phoneType' => $phoneType,
+            ':phone' => $formattedPhone,
+            ':contactType' => $contactTypeString
+        ]);
+
+        // Redirect only after successfully saving
+        header('Location: address.php');
+        exit;
+    }
+}
 ?>
+
+
 <!DOCTYPE html>
 <html lang="en">
 <head>

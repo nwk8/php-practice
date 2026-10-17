@@ -1,3 +1,33 @@
+<?php
+require_once 'includes/library.php';
+
+$pdo = connectdb();
+
+$sql = "SELECT contactID, name, email, phoneType, phone, contactType
+        FROM cois3430_lab_contacts
+        ORDER BY name ASC";
+
+$stmt = $pdo->query($sql);
+$contacts = $stmt->fetchAll();
+$search = trim($_GET['search'] ?? '');
+
+if ($search !== '') {
+    $sql = "SELECT contactID, name, email, phoneType, phone, contactType
+            FROM cois3430_lab_contacts
+            WHERE name LIKE ?
+            ORDER BY name ASC";
+    $stmt = $pdo->prepare($sql);
+    $stmt->execute(["%$search%"]);
+} else {
+    $sql = "SELECT contactID, name, email, phoneType, phone, contactType
+            FROM cois3430_lab_contacts
+            ORDER BY name ASC";
+    $stmt = $pdo->query($sql);
+}
+
+$contacts = $stmt->fetchAll();
+?>
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -15,11 +45,11 @@
 <body>
     <h1>Address Book</h1>
     <!-- Menu -->
-    <nav>
-        <a href="index.php">Home</a> |
-        <a href="contact.php">Add Contact</a> |
-        <a href="address.php">View Address Book</a>
-    </nav>
+ <nav>
+    <a href="/~neemakanyi/3430/labs/">Home</a> |
+    <a href="/~neemakanyi/3430/labs/lab3/contact.php">Add Contact</a> |
+    <a href="/~neemakanyi/3430/labs/lab3/address.php">View Address Book</a>
+</nav>
     <hr>
     <!-- Entries -->
     <h2>Entries</h2>
@@ -32,10 +62,36 @@
                 <th>Phone Number</th>
                 <th>Contact Type</th>
             </tr>
-        </thead>
-        <tbody>
-            <!-- TODO: PHP code to display address book entries -->
-        </tbody>
+            <tbody>
+    <?php foreach ($contacts as $contact): ?>
+        <tr>
+            <td>
+                <?= htmlspecialchars($contact['name'] ?? '', ENT_QUOTES, 'UTF-8') ?>
+            </td>
+            <td>
+                <?= htmlspecialchars($contact['email'] ?? '', ENT_QUOTES, 'UTF-8') ?>
+            </td>
+            <td>
+                <?= htmlspecialchars($contact['phoneType'] ?? '', ENT_QUOTES, 'UTF-8') ?>
+            </td>
+            <td>
+                <?= htmlspecialchars($contact['phone'] ?? '', ENT_QUOTES, 'UTF-8') ?>
+            </td>
+            <td>
+                <?= htmlspecialchars($contact['contactType'] ?? '', ENT_QUOTES, 'UTF-8') ?>
+            </td>
+        </tr>
+    <?php endforeach; ?>
+
+    <?php if (empty($contacts)): ?>
+        <tr>
+            <td colspan="5">
+                <?= $search !== '' ? 'No contacts matched your search.' : 'No contacts have been added yet.' ?>
+            </td>
+        </tr>
+    <?php endif; ?>
+</tbody>
+</thead>
     </table>
     <hr>
     <!-- Filter Results -->
