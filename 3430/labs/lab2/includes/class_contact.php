@@ -1,6 +1,5 @@
 
 <?php
-
 class Contact
 {
     public $name;
@@ -20,26 +19,16 @@ class Contact
         $this->name = $name;
         $this->email = $email;
 
-        // Format the phone number
-        if (!empty($areaCode) && !empty($phone)) {
+        if ($areaCode !== '' && $phone !== '') {
             $this->phone = "({$areaCode}) {$phone}";
 
-            if (!empty($ext)) {
+            if ($ext !== '') {
                 $this->phone .= ",{$ext}";
-            }
-
-            if (!empty($phoneType)) {
-                $this->phone = $phoneType . ': ' . $this->phone;
             }
         } else {
             $this->phone = '';
         }
 
-        // Store contact types as a comma-separated string
-        if (is_array($contactType)) {
-            $this->contactType = implode(', ', $contactType);
-        } else {
-            $this->contactType = $contactType;
-        }
+        $this->contactType = implode(', ', $contactType);
     }
 }

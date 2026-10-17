@@ -17,7 +17,10 @@ if (isset($_POST['submit'])) {
         $errors['name'] = true;
     }
 
-    if (trim($email) === '' || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
+    if (
+        trim($email) === '' ||
+        !filter_var($email, FILTER_VALIDATE_EMAIL)
+    ) {
         $errors['email'] = true;
     }
 
@@ -41,93 +44,127 @@ if (isset($_POST['submit'])) {
     }
 }
 ?>
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Add Contact</title>
-    <link rel="stylesheet" href="./styles/main.css">
+    <title>Contact Form</title>
+    <link rel="stylesheet" href="styles/reset.css">
+    <link rel="stylesheet" href="styles/main.css">
 </head>
 <body>
-    <h1>Add Contact</h1>
+    <h1>Contact Form</h1>
 
-    <form action="contact.php" method="post">
-        <label for="name">Name:</label>
-        <input
-            type="text"
-            id="name"
-            name="name"
-            value="<?= htmlspecialchars($name) ?>"
-        >
-        <span class="error <?= isset($errors['name']) ? '' : 'hidden' ?>">
-            Please enter a name.
-        </span>
+    <form method="post" action="contact.php">
+        <div class="form-item col">
+            <label for="name">Name:</label>
+            <input
+                type="text"
+                id="name"
+                name="name"
+                value="<?= htmlspecialchars($name, ENT_QUOTES, 'UTF-8') ?>"
+            >
+            <span class="error <?= isset($errors['name']) ? '' : 'hidden' ?>">
+                Please enter your name.
+            </span>
+        </div>
 
-        <label for="email">Email:</label>
-        <input
-            type="email"
-            id="email"
-            name="email"
-            value="<?= htmlspecialchars($email) ?>"
-        >
-        <span class="error <?= isset($errors['email']) ? '' : 'hidden' ?>">
-            Please enter a valid email.
-        </span>
+        <div class="form-item col">
+            <label for="email">Email:</label>
+            <input
+                type="text"
+                id="email"
+                name="email"
+                value="<?= htmlspecialchars($email, ENT_QUOTES, 'UTF-8') ?>"
+            >
+            <span class="error <?= isset($errors['email']) ? '' : 'hidden' ?>">
+                Please enter a valid email address.
+            </span>
+        </div>
 
-        <label for="phone-type">Phone type:</label>
-        <select id="phone-type" name="phone-type">
-            <option value="">Select one</option>
-            <option value="Mobile" <?= $phoneType === 'Mobile' ? 'selected' : '' ?>>Mobile</option>
-            <option value="Home" <?= $phoneType === 'Home' ? 'selected' : '' ?>>Home</option>
-            <option value="Work" <?= $phoneType === 'Work' ? 'selected' : '' ?>>Work</option>
-        </select>
-
-        <label for="area-code">Area code:</label>
-        <input
-            type="text"
-            id="area-code"
-            name="area-code"
-            maxlength="3"
-            value="<?= htmlspecialchars($areaCode) ?>"
-        >
-
-        <label for="phone">Phone:</label>
-        <input
-            type="text"
-            id="phone"
-            name="phone"
-            placeholder="748-1011"
-            maxlength="8"
-            value="<?= htmlspecialchars($phone) ?>"
-        >
-
-        <label for="ext">Extension:</label>
-        <input
-            type="text"
-            id="ext"
-            name="ext"
-            value="<?= htmlspecialchars($ext) ?>"
-        >
-
-        <p>Contact type:</p>
-        <?php
-        $types = ['friend', 'family', 'coworker', 'other'];
-        foreach ($types as $type):
-        ?>
-            <label>
+        <div class="form-row">
+            <div class="form-item col">
+                <label for="phone-type">Phone type:</label>
+                <select id="phone-type" name="phone-type">
+                    <option value="">Select</option>
+                    <option value="Home" <?= $phoneType === 'Home' ? 'selected' : '' ?>>Home</option>
+                    <option value="Work" <?= $phoneType === 'Work' ? 'selected' : '' ?>>Work</option>
+                    <option value="Cell" <?= $phoneType === 'Cell' ? 'selected' : '' ?>>Cell</option>
+                </select>
+            </div>
+            <div class="form-item col">
+                <label for="area-code">Area code:</label>
                 <input
-                    type="checkbox"
-                    name="contact-type[]"
-                    value="<?= $type ?>"
-                    <?= in_array($type, $contactType) ? 'checked' : '' ?>
+                    type="text"
+                    id="area-code"
+                    name="area-code"
+                    value="<?= htmlspecialchars($areaCode, ENT_QUOTES, 'UTF-8') ?>"
                 >
-                <?= ucfirst($type) ?>
-            </label>
-        <?php endforeach; ?>
+            </div>
+        </div>
 
-        <button type="submit" name="submit">Save Contact</button>
+        <div class="form-row">
+            <div class="form-item col">
+                <label for="phone">Phone:</label>
+                <input
+                    type="text"
+                    id="phone"
+                    name="phone"
+                    value="<?= htmlspecialchars($phone, ENT_QUOTES, 'UTF-8') ?>"
+                >
+            </div>
+            <div class="form-item col">
+                <label for="ext">Extension:</label>
+                <input
+                    type="text"
+                    id="ext"
+                    name="ext"
+                    value="<?= htmlspecialchars($ext, ENT_QUOTES, 'UTF-8') ?>"
+                >
+            </div>
+        </div>
+
+        <fieldset>
+            <legend>Contact type:</legend>
+            <div class="form-item">
+                <label>
+                    <input
+                        type="checkbox"
+                        name="contact-type[]"
+                        value="Personal"
+                        <?= in_array('Personal', $contactType, true) ? 'checked' : '' ?>
+                    >
+                    Personal
+                </label>
+            </div>
+            <div class="form-item">
+                <label>
+                    <input
+                        type="checkbox"
+                        name="contact-type[]"
+                        value="Business"
+                        <?= in_array('Business', $contactType, true) ? 'checked' : '' ?>
+                    >
+                    Business
+                </label>
+            </div>
+            <div class="form-item">
+                <label>
+                    <input
+                        type="checkbox"
+                        name="contact-type[]"
+                        value="Family"
+                        <?= in_array('Family', $contactType, true) ? 'checked' : '' ?>
+                    >
+                    Family
+                </label>
+            </div>
+        </fieldset>
+
+        <div class="form-item">
+            <button type="submit" name="submit">Save Contact</button>
+        </div>
     </form>
 </body>
 </html>
