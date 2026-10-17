@@ -1,48 +1,29 @@
 <?php
 
-$name = $_POST['name'] ?? "";
-$email = $_POST['email'] ?? "";
-$phoneType = $_POST['phone-type'] ?? "";
-$area = $_POST['area-code'] ?? "";
-$phone = $_POST['phone'] ?? "";
-$ext = $_POST['ext'] ?? "";
-$contactType = $_POST['contact-type'] ?? array();
-$errors = array();
+// include class file
+
+// get contents of post
+
+// declare errors array
 
 
+// if form has been submitted (check for submit in post)
+if () {
 
-if (isset($_POST['submit'])) {
+  // if name is empty set name key in errors array to true
 
-  if (empty($name)) {
-    $errors['name'] = true;
+  // use filter_var to validate email, check for empty and set error
+  
+  // if no errors
+ 
+    // start session
+ 
+    // create new Contact object with contents from post, store in array in session
+    
+    // redirect to addresss.php and exit
+   
   }
 
-  if (empty(filter_var($email, FILTER_VALIDATE_EMAIL))) {
-    $errors['email'] = true;
-  }
-
-
-  if (!empty($area) && !empty($phone))
-    $phone = "(" . $area . ") " . $phone;
-  else {
-    $phone = "";
-  }
-
-  if (!empty($ext) && !empty($phone)) {
-    $phone .= (", " . $ext);
-  }
-
-  $contactTypes = join(", ", $contactType);
-
-
-  if (empty($errors)) {
-    ######## Include library and create connection here ###########
-    ######## Do database insert here ###########
-
-    header("Location:address.php");
-    exit();
-  }
-}
 
 
 ?>
@@ -75,15 +56,19 @@ if (isset($_POST['submit'])) {
       <form method="post" novalidate>
         <div class="form-item col">
           <label for="name">Name</label>
-          <input id="name" type="name" name="name" placeholder="Tom Jones" aria-required value="<?= $name ?>" />
-          <span class="error <?= !isset($errors['name']) ? 'hidden' : '' ?>">
+          <!-- make name sticky by setting value -->
+          <input id="name" type="name" name="name" placeholder="Tom Jones" aria-required value="" />
+          <!-- add the hidden class dynmaically depending of if the error is in the array -->
+          <span class="error hidden">
             You must enter a name.
           </span>
         </div>
         <div class="form-item col">
           <label for="email">Email Address</label>
-          <input id="email" type="email" name="email" placeholder="tom@nookinc.com" value="<?= $email ?>" />
-          <span class="error <?= !isset($errors['email']) ? 'hidden' : '' ?>">
+          <!-- make email sticky -->
+          <input id="email" type="email" name="email" placeholder="tom@nookinc.com" value="" />
+          <!-- make hidden dynamic -->
+          <span class="error hidden">
             You must enter an email.
           </span>
         </div>

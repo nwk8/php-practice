@@ -1,13 +1,5 @@
-<?php 
-// include class file
-require_once "includes/class_contact.php";
-
-// start session
-session_start();
-
-// display contacts
-var_dump($_SESSION["contacts"]);
-
+<?php
+// include class and start session
 
 ?>
 <!DOCTYPE html>
