@@ -1,0 +1,94 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&display=swap');
+
+*{
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: "Google Sans", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+}
+body {  
+    background-color: #f4f4f4;
+    padding: 2em;
+
+   }
+
+   h1 {
+color: #032c77;
+text-align: center; 
+margin-bottom: 2em;
+}   
+
+input form, select {
+    width: 100%;
+    padding: 0.5em;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box;
+}
+
+label {
+    display: block;
+    margin-bottom: 0.5em;
+    font-weight: bold;
+}
+
+/* TODO 6: Style text inputs and select menus
+   - Make them fill their container
+   - Add padding
+   - Add a light grey border
+   - Round the corners
+   - Use border-box sizing
+*/
+
+
+/* TODO 7: Style .form-item
+   - Add space below each field
+*/
+
+
+/* TODO 8: Style .form-row
+   - Use Flexbox to put fields side by side
+   - Add a gap between them
+*/
+
+
+/* TODO 9: Style fieldsets and legends
+   - Add space around the fieldset
+   - Add a light border and rounded corners
+   - Make the legend bold
+*/
+
+
+/* TODO 10: Style the submit button
+   - Use a blue background
+   - Use white text
+   - Remove the default border
+   - Add padding and rounded corners
+   - Change the cursor to a pointer
+*/
+
+
+/* TODO 11: Add a hover effect to the button
+   - Use a slightly darker blue
+*/
+
+
+/* TODO 12: Style .error
+   - Make validation messages red
+*/
+
+
+/* TODO 13: Style links
+   - Use blue text
+   - Remove the underline
+   - Add an underline when hovering
+*/
+
+
+/* TODO 14: Add a small-screen media query
+   - When the screen is 600px wide or less
+   - Stack the .form-row fields vertically
+*/
