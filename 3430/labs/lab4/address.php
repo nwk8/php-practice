@@ -1,13 +1,11 @@
 <?php
-
-###### Do SESSION stuff here #########
-
+session_start();
 # Include library and create connection
 require_once './includes/library.php';
 $pdo = connectDB();
 
 //get search value from url
-$search = $_GET['search'] ?? "";
+$search  = $_GET['search'] ?? "";
 
 //if a search value was provided include it in query
 if (!empty($search)) {
@@ -37,19 +35,18 @@ if (!empty($search)) {
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Address Book</title>
-  <link rel="stylesheet" href="./styles/main.css">
+  <title>Address Bdook</title>
+  <link rel="stylesheet" href="styles/main.css">
 </head>
 
 <body>
   <header>
-    <h1>My Address Book</h1>
-  </header>
+<h2><?= htmlspecialchars($_SESSION['username']) ?>'s Address Book</h2>  </header>
   <main>
     <nav>
       <h2>Menu</h2>
       <ul>
-        <li><a href="#">Home</a></li>
+      <a href="login.php">Home</a>
         <li><a href="contact.php">Add Contact</a></li>
         <li><a href="address.php">View Address Book</a></li>
       </ul>
@@ -86,7 +83,7 @@ if (!empty($search)) {
       </form>
     </div>
   </main>
-  <footer>&copy; COIS 3430, Inc. 2024 &mdash; Built by {{ name }}</footer>
+  <footer>&copy; COIS 3430, Inc. 2024 &mdash; Built by Neema Kanyi </footer>
 
 </body>
 

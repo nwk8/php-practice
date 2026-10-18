@@ -1,166 +1,210 @@
 <?php
+session_start();
 
-###### Do Session Stuff here #######
+if (!isset($_SESSION['username'], $_SESSION['userID'])) {
+    header('Location: login.php');
+    exit;
+}
 
-//get data from post
-$name = $_POST['name'] ?? "";
-$email = $_POST['email'] ?? "";
-$phoneType = $_POST['phone-type'] ?? "";
-$area = $_POST['area-code'] ?? "";
-$phone = $_POST['phone'] ?? "";
-$ext = $_POST['ext'] ?? "";
-$contactType = $_POST['contact-type'] ?? array();
-$errors = array();
+$name = $_POST['name'] ?? '';
+$email = $_POST['email'] ?? '';
+$phoneType = $_POST['phone-type'] ?? '';
+$area = $_POST['area-code'] ?? '';
+$phoneNumber = $_POST['phone'] ?? '';
+$ext = $_POST['ext'] ?? '';
+$contactType = $_POST['contact-type'] ?? [];
+$errors = [];
 
-//when form has been submitted
 if (isset($_POST['submit'])) {
+    require_once './includes/library.php';
+    $pdo = connectdb();
 
-  //include connection function
-  require_once './includes/library.php';
-  $pdo = connectdb(); //create database connection
+    if (trim($name) === '') {
+        $errors['name'] = true;
+    }
 
-  //make sure name isn't empty
-  if (empty($name)) {
-    $errors['name'] = true;
-  }
-  //verify email is valid
-  if (empty(filter_var($email, FILTER_VALIDATE_EMAIL))) {
-    $errors['email'] = true;
-  }
-  //combine phone parts into one number
-  if (!empty($area) && !empty($phone))
-    $phone = "(" . $area . ") " . $phone;
-  else {
-    $phone = "";
-  }
+    if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+        $errors['email'] = true;
+    }
 
-  if (!empty($ext) && !empty($phone)) {
-    $phone .= (", " . $ext);
-  }
+    $phone = '';
 
-  //combine contact types into comma seperated string
-  $contactTypes = join(", ", $contactType);
+    if ($area !== '' && $phoneNumber !== '') {
+        $phone = '(' . $area . ') ' . $phoneNumber;
 
-  if (empty($errors)) {
+        if ($ext !== '') {
+            $phone .= ', ' . $ext;
+        }
+    }
 
-    //create query
-    $insert = "INSERT INTO
-            `cois3430_lab_contacts` (`name`, `email`, `phoneType`, `phone`, `contactType`, `dateAdded`)
-            VALUES (?, ?, ?, ?, ?, NOW())";
-    $insert = $pdo->prepare($insert); //prepare query
-    //execute query
-    $success = $insert->execute([
-      $name,
-      $email,
-      $phoneType,
-      $phone,
-      $contactTypes,
-    ]);
+    $contactTypes = implode(', ', $contactType);
 
-    //redirect user
-    header("Location:address.php");
-    exit();
-  }
+    if (empty($errors)) {
+        $insert = "INSERT INTO cois3430_lab_contacts
+            (userID, name, email, phoneType, phone, contactType, dateAdded)
+            VALUES (?, ?, ?, ?, ?, ?, NOW())";
+
+        $stmt = $pdo->prepare($insert);
+        $stmt->execute([
+            $_SESSION['userID'],
+            $name,
+            $email,
+            $phoneType,
+            $phone,
+            $contactTypes
+        ]);
+
+        header('Location: address.php');
+        exit;
+    }
 }
 ?>
 
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Add Contacts</title>
-  <link rel="stylesheet" href="./styles/main.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Contact</title>
+    <link rel="stylesheet" href="styles/main.css">
 </head>
-
 <body>
-  <header>
-    <h1>My Address Book</h1>
-  </header>
-  <main>
-    <nav>
-      <h2>Menu</h2>
-      <ul>
-        <li><a href="#">Home</a></li>
-        <li><a href="contact.php">Add Contact</a></li>
-        <li><a href="address.php">View Address Book</a></li>
-      </ul>
-    </nav>
-    <div id="center-container">
-      <h2>Add Contact Entry</h2>
-      <form method="post" novalidate>
-        <div class="form-item col">
-          <label for="name">Name</label>
-          <input id="name" type="name" name="name" placeholder="Tom Jones" aria-required value="<?= $name ?>" />
-          <span class="error <?= !isset($errors['name']) ? 'hidden' : '' ?>">
-            You must enter a name.
-          </span>
-        </div>
-        <div class="form-item col">
-          <label for="email">Email Address</label>
-          <input id="email" type="email" name="email" placeholder="tom@nookinc.com" value="<?= $email ?>" />
-          <span class="error <?= !isset($errors['email']) ? 'hidden' : '' ?>">
-            You must enter an email.
-          </span>
+    <header>
+        <h1><?= htmlspecialchars($_SESSION['username']) ?>'s Address Book</h1>
+    </header>
 
-        </div>
-        <fieldset>
-          <legend>Phone Number</legend>
-          <div class="form-row">
-            <div class="form-item col">
-              <label for="phone-type" sr-only>Number Type</label>
-              <select name="phone-type" id="phone-type">
-                <option value="">Type</option>
-                <option value="Mobile">Mobile</option>
-                <option value="Home">Home</option>
-                <option value="Work">Work</option>
-              </select>
-            </div>
-            <div class="form-item col">
-              <label for="area-code">Area Code</label>
-              <input id="area-code" type="area-code" name="area-code" size="3" maxlength="3" placeholder="705" />
-            </div>
-            <div class="form-item col">
-              <label for="phone">Phone</label>
-              <input id="phone" type="phone" name="phone" size="8" maxlength="8" placeholder="748-1011" />
-            </div>
-            <div class="form-item col">
-              <label for="ext">Ext</label>
-              <input id="ext" type="ext" name="ext" size="4" maxlength="10" placeholder="1559" />
-            </div>
-          </div>
-        </fieldset>
-        <fieldset>
-          <legend>Contact Type</legend>
-          <div class="form-item row">
-            <input type="checkbox" name="contact-type[]" id="friend" value="friend" />
-            <label for="friend">Friend</label>
-          </div>
-          <div class="form-item row">
-            <input type="checkbox" name="contact-type[]" id="family" value="family" />
-            <label for="family">Family</label>
-          </div>
-          <div class="form-item row">
-            <input type="checkbox" name="contact-type[]" id="coworker" value="coworker" />
-            <label for="coworker">Co-worker</label>
-          </div>
-          <div class="form-item row">
-            <input type="checkbox" name="contact-type[]" id="other" value="other" />
-            <label for="other">Other</label>
-          </div>
-        </fieldset>
-        <div>
-          <button id="submit" type="submit" name="submit">Submit</button>
-        </div>
-      </form>
-    </div>
-    <div id="right-side-container"></div>
-  </main>
+    <main>
+        <nav>
+            <h2>Menu</h2>
+            <ul>
+                <li><a href="login.php">Home</a></li>
+                <li><a href="contact.php">Add Contact</a></li>
+                <li><a href="address.php">View Address Book</a></li>
+            </ul>
+        </nav>
 
-  <footer>&copy; COIS 3430, Inc. 2024 &mdash; Built by {{ name }}</footer>
+        <section>
+            <h2>Add Contact Entry</h2>
 
+            <form method="post" action="" novalidate>
+                <div class="form-item">
+                    <label for="name">Name</label>
+                    <input
+                        id="name"
+                        type="text"
+                        name="name"
+                        placeholder="Tom Jones"
+                        value="<?= htmlspecialchars($name) ?>"
+                        required
+                    >
+                    <?php if (isset($errors['name'])): ?>
+                        <span class="error">You must enter a name.</span>
+                    <?php endif; ?>
+                </div>
 
+                <div class="form-item">
+                    <label for="email">Email Address</label>
+                    <input
+                        id="email"
+                        type="email"
+                        name="email"
+                        placeholder="tom@example.com"
+                        value="<?= htmlspecialchars($email) ?>"
+                        required
+                    >
+                    <?php if (isset($errors['email'])): ?>
+                        <span class="error">Enter a valid email address.</span>
+                    <?php endif; ?>
+                </div>
+
+                <fieldset>
+                    <legend>Phone Number</legend>
+
+                    <div class="form-item">
+                        <label for="phone-type">Number Type</label>
+                        <select name="phone-type" id="phone-type">
+                            <option value="">Type</option>
+                            <option value="Mobile" <?= $phoneType === 'Mobile' ? 'selected' : '' ?>>Mobile</option>
+                            <option value="Home" <?= $phoneType === 'Home' ? 'selected' : '' ?>>Home</option>
+                            <option value="Work" <?= $phoneType === 'Work' ? 'selected' : '' ?>>Work</option>
+                        </select>
+                    </div>
+
+                    <div class="phone-row">
+                        <div class="form-item area-code">
+                            <label for="area-code">Area Code</label>
+                            <input
+                                id="area-code"
+                                type="text"
+                                name="area-code"
+                                maxlength="3"
+                                placeholder="705"
+                                value="<?= htmlspecialchars($area) ?>"
+                            >
+                        </div>
+
+                        <div class="form-item phone-number">
+                            <label for="phone">Phone</label>
+                            <input
+                                id="phone"
+                                type="tel"
+                                name="phone"
+                                maxlength="8"
+                                placeholder="748-1011"
+                                value="<?= htmlspecialchars($phoneNumber) ?>"
+                            >
+                        </div>
+
+                        <div class="form-item extension">
+                            <label for="ext">Extension</label>
+                            <input
+                                id="ext"
+                                type="text"
+                                name="ext"
+                                maxlength="10"
+                                placeholder="1559"
+                                value="<?= htmlspecialchars($ext) ?>"
+                            >
+                        </div>
+                    </div>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Contact Type</legend>
+
+                    <?php
+                    $contactOptions = [
+                        'friend' => 'Friend',
+                        'family' => 'Family',
+                        'coworker' => 'Co-worker',
+                        'other' => 'Other'
+                    ];
+                    ?>
+
+                    <?php foreach ($contactOptions as $value => $label): ?>
+                        <div class="form-item">
+                            <label>
+                                <input
+                                    type="checkbox"
+                                    name="contact-type[]"
+                                    value="<?= $value ?>"
+                                    <?= in_array($value, $contactType, true) ? 'checked' : '' ?>
+                                >
+                                <?= $label ?>
+                            </label>
+                        </div>
+                    <?php endforeach; ?>
+                </fieldset>
+
+                <button id="submit" type="submit" name="submit">
+                    Submit
+                </button>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        &copy; COIS 3430, Inc. 2024 &mdash; Built by {{ name }}
+    </footer>
 </body>
-
 </html>

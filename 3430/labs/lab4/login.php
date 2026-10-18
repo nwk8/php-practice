@@ -1,107 +1,102 @@
 
 <?php
+session_start();
+
 $username = $_POST['username'] ?? '';
 $password = $_POST['password'] ?? '';
 $errors = [];
 
-// TODO 3: Check whether the submit button exists in the $_POST array.
-  if (isset($_POST['submit'])) {
-  }
+if (isset($_POST['submit'])) {
+    require_once './includes/library.php';
+    $pdo = connectdb();
 
-require_once 'includes/library.php';
-$pdo = connectdb();
+    $stmt = $pdo->prepare(
+        "SELECT userID, username, pwd
+         FROM cois3430_lab_users
+         WHERE username = ?"
+    );
+    $stmt->execute([$username]);
+    $user = $stmt->fetch(PDO::FETCH_ASSOC);
 
-    // TODO 6: Create a parametrized SQL query to select the user
-    // from cois3430_lab_users using the submitted username.
-    // Select the userID, username, and pwd columns.
-$stmt = $pdo->prepare("SELECT userID, username, pwd
-                       FROM cois3430_lab_users
-                       WHERE username = ?");
-$stmt->execute([$username]);
-$user = $stmt->fetch();
-    // TODO 7: Prepare the SQL statement, execute it with the username,
-    // and fetch the matching user record.
+    if (!$user) {
+        $errors['username'] = 'Username not found';
+    } elseif (password_verify($password, $user['pwd'])) {
+        $_SESSION['username'] = $user['username'];
+        $_SESSION['userID'] = $user['userID'];
 
-    // TODO 8: If fetch() returns false, add an error to $errors
-    // indicating that the username was not found.
-    // Check the HTML below to find the correct error array key.
-
-    // TODO 9: If the user exists, use password_verify() to compare
-    // the submitted password with the stored password hash.
-
-        // TODO 10: If the password is correct:
-        // - Start the session.
-        // - Store the username in $_SESSION['username'].
-        // - Store the user ID in $_SESSION['userID'].
-        // - Redirect to address.php using header().
-        // - Call exit after the redirect.
-
-        // TODO 11: If the password is incorrect, add an error to
-        // $errors using the key expected by the HTML form.
-
-
-// TODO 12: On address.php, temporarily add var_dump($_SESSION)
-// to confirm the session values after a successful login.
-// Remove the var_dump after testing.
-
+        header('Location: address.php');
+        exit;
+    } else {
+        $errors['password'] = 'Incorrect password';
+    }
+}
 ?>
+
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Login</title>
-  <link rel="stylesheet" href="./styles/main.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <link rel="stylesheet" href="styles/main.css">
 </head>
-
 <body>
-  <header>
-    <h1>My Address Book</h1>
-  </header>
-  <main>
-    <nav>
-      <h2>Menu</h2>
-      <ul>
-        <li><a href="#">Home</a></li>
-        <li><a href="contact.php">Add Contact</a></li>
-        <li><a href="address.php">View Address Book</a></li>
-      </ul>
-    </nav>
+    <header>
+        <h1>My Address Book</h1>
+    </header>
 
-    <div id="center-container">
-      <h2>Login</h2>
-      <form id="login" method="post" action="" />
-      <div class="form-item col">
-        <label for="username">Username:</label>
-        <!--notice the echo of username to allow for a sticky form on error-->
-        <input type="text" id="username" name="username" size="25" value="<?= $user ?>" />
-        <span class="error <?= !isset($errors['username']) ? 'hidden' : '' ?>">Your username was invalid</span>
-      </div>
-      <div class="form-item col">
-        <label for="password">Password:</label>
-        <input type="password" id="password" name="password" size="25" />
-        <span class="error <?= !isset($errors['password']) ? 'hidden' : '' ?>">Your passwords was invalid</span>
-      </div>
+    <main>
+        <nav>
+            <h2>Menu</h2>
+            <ul>
+                <li><a href="login.php">Home</a></li>
+                <li><a href="contact.php">Add Contact</a></li>
+                <li><a href="address.php">View Address Book</a></li>
+            </ul>
+        </nav>
 
-      <div class="form-item row">
-        <label for="remember">Remember:</label>
-        <input type="checkbox" name="remember" value="remember" />
-      </div>
+        <section>
+            <h2>Login</h2>
 
-      <button id="submit" name="submit" class="centered">Login</button>
+            <form id="login" method="post" action="">
+                <div class="form-item">
+                    <label for="username">Username:</label>
+                    <input
+                        type="text"
+                        id="username"
+                        name="username"
+                        value="<?= htmlspecialchars($username) ?>"
+                        required
+                    >
+                    <?php if (isset($errors['username'])): ?>
+                        <span class="error">Your username was invalid.</span>
+                    <?php endif; ?>
+                </div>
 
-      </form>
-      <a href="create-account.php">Create a New Account</a>
+                <div class="form-item">
+                    <label for="password">Password:</label>
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        required
+                    >
+                    <?php if (isset($errors['password'])): ?>
+                        <span class="error">Your password was invalid.</span>
+                    <?php endif; ?>
+                </div>
 
-    </div>
+                <button id="submit" name="submit" type="submit">
+                    Login
+                </button>
+            </form>
 
-    <div id="right-side-container"></div>
-  </main>
+            <p><a href="create-account.php">Create a New Account</a></p>
+        </section>
+    </main>
 
-  <footer>&copy; COIS 3430, Inc. 2024 &mdash; Built by {{ name }}</footer>
-
-
+    <footer>
+        &copy; COIS 3430, Inc. 2024 &mdash; Built by Neema Kanyi
+    </footer>
 </body>
-
 </html>
