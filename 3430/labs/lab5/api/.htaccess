@@ -1,0 +1,12 @@
+# Enable Apache rewrite engine
+RewriteEngine On
+
+# Turn on Auth Header
+RewriteCond %{HTTP:Authorization} ^(.*)
+RewriteRule .* - [e=HTTP_AUTHORIZATION:%1]
+
+# Set the base directory for the API
+RewriteBase /~neemakanyi/3430/labs/lab5/api
+
+# Send every request to index.php
+RewriteRule ^(.+)$ index.php [QSA,L]
