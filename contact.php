@@ -1,31 +1,76 @@
 <?php
 
-// include class file
+session_start();
+if (!isset($_SESSION['userid'])) {
+  header("Location:login.php");
+  exit();
+}
 
-// get contents of post
+$userid = $_SESSION['userid'];
 
-// declare errors array
+//get data from post
+$name = $_POST['name'] ?? "";
+$email = $_POST['email'] ?? "";
+$phoneType = $_POST['phone-type'] ?? "";
+$area = $_POST['area-code'] ?? "";
+$phone = $_POST['phone'] ?? "";
+$ext = $_POST['ext'] ?? "";
+$contactType = $_POST['contact-type'] ?? array();
+$errors = array();
 
 
-// if form has been submitted (check for submit in post)
-if () {
 
-  // if name is empty set name key in errors array to true
+//when form has been submitted
+if (isset($_POST['submit'])) {
 
-  // use filter_var to validate email, check for empty and set error
-  
-  // if no errors
- 
-    // start session
- 
-    // create new Contact object with contents from post, store in array in session
-    
-    // redirect to addresss.php and exit
-   
+  //include connection function
+  require_once './includes/library.php';
+  $pdo = connectdb(); //create database connection
+
+  //make sure name isn't empty
+  if (empty($name)) {
+    $errors['name'] = true;
+  }
+  //verify email is valid
+  if (empty(filter_var($email, FILTER_VALIDATE_EMAIL))) {
+    $errors['email'] = true;
+  }
+  //combine phone parts into one number
+  if (!empty($area) && !empty($phone))
+    $phone = "(" . $area . ") " . $phone;
+  else {
+    $phone = "";
   }
 
+  if (!empty($ext) && !empty($phone)) {
+    $phone .= (", " . $ext);
+  }
 
+  //combine contact types into comma seperated string
+  $contactTypes = join(", ", $contactType);
 
+  if (empty($errors)) {
+
+    //create query
+    $insert = "INSERT INTO
+            `cois3430_lab_contacts` (`userID`,`name`, `email`, `phoneType`, `phone`, `contactType`, `dateAdded`)
+            VALUES (?,?, ?, ?, ?, ?, NOW())";
+    $insert = $pdo->prepare($insert); //prepare query
+    //execute query
+    $success = $insert->execute([
+      $userid,
+      $name,
+      $email,
+      $phoneType,
+      $phone,
+      $contactTypes,
+    ]);
+
+    //redirect user
+    header("Location:address.php");
+    exit();
+  }
+}
 ?>
 
 <!DOCTYPE html>
@@ -56,21 +101,18 @@ if () {
       <form method="post" novalidate>
         <div class="form-item col">
           <label for="name">Name</label>
-          <!-- make name sticky by setting value -->
-          <input id="name" type="name" name="name" placeholder="Tom Jones" aria-required value="" />
-          <!-- add the hidden class dynmaically depending of if the error is in the array -->
-          <span class="error hidden">
+          <input id="name" type="name" name="name" placeholder="Tom Jones" aria-required value="<?= $name ?>" />
+          <span class="error <?= !isset($errors['name']) ? 'hidden' : '' ?>">
             You must enter a name.
           </span>
         </div>
         <div class="form-item col">
           <label for="email">Email Address</label>
-          <!-- make email sticky -->
-          <input id="email" type="email" name="email" placeholder="tom@nookinc.com" value="" />
-          <!-- make hidden dynamic -->
-          <span class="error hidden">
+          <input id="email" type="email" name="email" placeholder="tom@nookinc.com" value="<?= $email ?>" />
+          <span class="error <?= !isset($errors['email']) ? 'hidden' : '' ?>">
             You must enter an email.
           </span>
+
         </div>
         <fieldset>
           <legend>Phone Number</legend>
