@@ -237,7 +237,6 @@ form button {
 
 form button:hover {
   background-color: var(--main-click-hover);
-  -webkit-appearance: none;
 }
 
 /*#########################################
