@@ -1,5 +1,36 @@
 <?php
+$username = $_POST['username'] ?? '';
+$password = $_POST['password'] ?? '';
+$errors = [];
+
+if (isset($_POST['submit'])) {
+    require_once __DIR__ . '/includes/library.php';
+    $pdo = connectdb();
+
+    $query = "SELECT userID, username, pwd
+              FROM cois3430_lab_users
+              WHERE username = ?";
+    $stmt = $pdo->prepare($query);
+    $stmt->execute([$username]);
+    $row = $stmt->fetch();
+
+    if (!$row) {
+        // Set the error key expected by the form.
+    } elseif (!password_verify($password, $row['pwd'])) {
+        // Set the error key expected by the form.
+    } else {
+        session_start();
+        session_regenerate_id(true);
+
+        $_SESSION['username'] = $row['username'];
+        $_SESSION['userID'] = $row['userID'];
+
+        header('Location: address.php');
+        exit();
+    }
+}
 ?>
+
 <!DOCTYPE html>
 <html lang="en">
 

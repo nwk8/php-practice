@@ -1,90 +1,138 @@
+
 <?php
+$username = trim($_POST['username'] ?? '');
+$email = trim($_POST['email'] ?? '');
+$password = $_POST['password'] ?? '';
+$confirmPassword = $_POST['confirmPassword'] ?? '';
 
-//get data from post
-$user = $_POST['username'] ?? "";
-$email = $_POST['email'] ?? "";
-$password1 = $_POST['password'] ?? "";
-$password2 = $_POST['password2'] ?? "";
-$errors = array();
+$errors = [];
 
-
-//when form has been submitted
 if (isset($_POST['submit'])) {
+    // Validate username.
+    if ($username === '') {
+        $errors['username'] = 'Please enter a username.';
+    }
 
-  //make sure name isn't empty
-  if (empty($username)) {
-    $errors['username'] = true;
-  }
-  //verify email is valid
-  if (empty(filter_var($email, FILTER_VALIDATE_EMAIL))) {
-    $errors['email'] = true;
-  }
+    // Validate email.
+    if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+        $errors['email'] = 'Please enter a valid email address.';
+    }
+
+    // Check whether passwords match.
+    if ($password !== $confirmPassword) {
+        $errors['passwordMatch'] = 'The passwords do not match.';
+    }
+
+    // Password must be longer than 10 characters.
+    if (strlen($password) <= 10) {
+        $errors['passwordLength'] = 'Your password must be longer than 10 characters.';
+    }
+
+    if (empty($errors)) {
+        require_once __DIR__ . '/includes/library.php';
+        $pdo = connectdb();
+
+        // Prevent duplicate usernames.
+        $query = "SELECT userID
+                  FROM cois3430_lab_users
+                  WHERE username = ?";
+        $stmt = $pdo->prepare($query);
+        $stmt->execute([$username]);
+
+        if ($stmt->fetch()) {
+            $errors['username'] = 'That username is already taken.';
+        } else {
+            // Hash the password before saving it.
+            $passwordHash = password_hash($password, PASSWORD_DEFAULT);
+
+            $query = "INSERT INTO cois3430_lab_users
+                      (username, email, pwd)
+                      VALUES (?, ?, ?)";
+
+            $stmt = $pdo->prepare($query);
+            $stmt->execute([$username, $email, $passwordHash]);
+
+            header('Location: login.php');
+            exit();
+        }
+    }
 }
-
 ?>
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Create Account</title>
-  <link rel="stylesheet" href="./styles/main.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Account</title>
+    <link rel="stylesheet" href="styles/main.css">
 </head>
-
 <body>
-  <header>
-    <h1>My Address Book</h1>
-  </header>
-  <main>
-    <nav>
-      <h2>Menu</h2>
-      <ul>
-        <li><a href="#">Home</a></li>
-        <li><a href="contact.php">Add Contact</a></li>
-        <li><a href="address.php">View Address Book</a></li>
-      </ul>
-    </nav>
-    <div id="center-container">
-      <h2>Create Account</h2>
-      <form id="create-account" method="post" action="" />
-      <div class="form-item col">
-        <label for="username">Username:</label>
-        <!--notice the echo of username to allow for a sticky form on error-->
-        <input type="text" id="username" name="username" size="25" value="<?= $user ?>" />
-        <span class="error <?= !isset($errors['username']) ? 'hidden' : '' ?>">Your username cannot be empty</span>
-      </div>
-      <div class="form-item col">
-        <label for="email">Email:</label>
 
-        <input type="text" id="email" name="email" size="25" value="<?= $email ?>" />
-        <span class="error <?= !isset($errors['email']) ? 'hidden' : '' ?>">Your email was invalid</span>
-      </div>
-      <div class="form-item col">
-        <label for="password">Password:</label>
-        <input type="password" id="password" name="password" size="25" />
-        <span class="error <?= !isset($errors['p_strength']) ? 'hidden' : '' ?>">Your passwords was not strong
-          enough</span>
-      </div>
-      <div class="form-item col">
-        <label for="password2">Verify Password:</label>
-        <input type="password" id="password2" name="password2" size="25" />
-        <span class="error <?= !isset($errors['p_match']) ? 'hidden' : '' ?>">Your passwords do not match</span>
-      </div>
+<header>
+    <h1>Create Account</h1>
+</header>
 
+<main>
+    <form method="post" action="create-account.php">
+        <div>
+            <label for="username">Username:</label>
+            <input
+                type="text"
+                name="username"
+                id="username"
+                value="<?= htmlspecialchars($username, ENT_QUOTES, 'UTF-8') ?>"
+                required
+            >
+            <?php if (isset($errors['username'])): ?>
+                <p><?= htmlspecialchars($errors['username'], ENT_QUOTES, 'UTF-8') ?></p>
+            <?php endif; ?>
+        </div>
 
-      <button id="submit" name="submit">Create Account</button>
+        <div>
+            <label for="email">Email:</label>
+            <input
+                type="email"
+                name="email"
+                id="email"
+                value="<?= htmlspecialchars($email, ENT_QUOTES, 'UTF-8') ?>"
+                required
+            >
+            <?php if (isset($errors['email'])): ?>
+                <p><?= htmlspecialchars($errors['email'], ENT_QUOTES, 'UTF-8') ?></p>
+            <?php endif; ?>
+        </div>
 
-      </form>
+        <div>
+            <label for="password">Password:</label>
+            <input
+                type="password"
+                name="password"
+                id="password"
+                required
+            >
+            <?php if (isset($errors['passwordMatch'])): ?>
+                <p><?= htmlspecialchars($errors['passwordMatch'], ENT_QUOTES, 'UTF-8') ?></p>
+            <?php endif; ?>
+            <?php if (isset($errors['passwordLength'])): ?>
+                <p><?= htmlspecialchars($errors['passwordLength'], ENT_QUOTES, 'UTF-8') ?></p>
+            <?php endif; ?>
+        </div>
 
-    </div>
+        <div>
+            <label for="confirmPassword">Confirm password:</label>
+            <input
+                type="password"
+                name="confirmPassword"
+                id="confirmPassword"
+                required
+            >
+        </div>
 
-    <div id="right-side-container"></div>
-  </main>
+        <button type="submit" name="submit">Create Account</button>
+    </form>
 
-  <footer>&copy; COIS 3430, Inc. 2024 &mdash; Built by {{ name }}</footer>
-
+    <p><a href="login.php">Return to login</a></p>
+</main>
 
 </body>
-
 </html>

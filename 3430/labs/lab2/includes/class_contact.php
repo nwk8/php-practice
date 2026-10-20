@@ -3,12 +3,10 @@
 class Contact
 
 {
-
     public $name;
     public $email;
     public $phone;
     public $contactType;
-
     public function __construct(
 
         $name,
