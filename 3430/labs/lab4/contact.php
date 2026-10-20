@@ -84,7 +84,7 @@ if (isset($_POST['submit'])) {
 </header>
 
 <nav>
-    <a href="index.php">Home</a>
+    <a href="login.php">Home</a>
     <a href="contact.php">Add Contact</a>
     <a href="address.php">View Address Book</a>
 </nav>

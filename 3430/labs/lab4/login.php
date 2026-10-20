@@ -13,12 +13,11 @@ if (isset($_POST['submit'])) {
     $stmt = $pdo->prepare($query);
     $stmt->execute([$username]);
     $row = $stmt->fetch();
-
-    if (!$row) {
-        // Set the error key expected by the form.
-    } elseif (!password_verify($password, $row['pwd'])) {
-        // Set the error key expected by the form.
-    } else {
+       if (!$row) {
+      $errors['username'] = true;
+  } elseif (!password_verify($password, $row['pwd'])) {
+      $errors['password'] = true;
+  } else {
         session_start();
         session_regenerate_id(true);
 
@@ -29,6 +28,7 @@ if (isset($_POST['submit'])) {
         exit();
     }
 }
+
 ?>
 
 <!DOCTYPE html>
@@ -57,11 +57,12 @@ if (isset($_POST['submit'])) {
 
     <div id="center-container">
       <h2>Login</h2>
-      <form id="login" method="post" action="" />
+      <form id="login" method="post" action="">
       <div class="form-item col">
         <label for="username">Username:</label>
         <!--notice the echo of username to allow for a sticky form on error-->
-        <input type="text" id="username" name="username" size="25" value="<?= $user ?>" />
+        <input type="text" id="username" name="username"
+       size="25" value="<?= $username ?>" />
         <span class="error <?= !isset($errors['username']) ? 'hidden' : '' ?>">Your username was invalid</span>
       </div>
       <div class="form-item col">
@@ -86,7 +87,6 @@ if (isset($_POST['submit'])) {
   </main>
 
   <footer>&copy; COIS 3430, Inc. 2024 &mdash; Built by {{ name }}</footer>
-
 
 </body>
 

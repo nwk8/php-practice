@@ -44,7 +44,7 @@ if ($search !== '') {
 </header>
 
 <nav>
-    <a href="index.php">Home</a>
+    <a href="login.php">Home</a>
     <a href="contact.php">Add Contact</a>
     <a href="address.php">View Address Book</a>
 </nav>
@@ -76,17 +76,17 @@ if ($search !== '') {
             </tr>
         </thead>
         <tbody>
-        <?php foreach ($stmt as $row): ?>
-            <tr>
-         
-            <td><?= htmlspecialchars($row['email'] ?? '', ENT_QUOTES, 'UTF-8') ?></td>
-                <td><?= htmlspecialchars($row['phoneType'] ?? '', ENT_QUOTES, 'UTF-8') ?></td>
-                <td><?= htmlspecialchars($row['phone'] ?? '', ENT_QUOTES, 'UTF-8') ?></td>
-                <td><?= htmlspecialchars($row['contactType'] ?? '', ENT_QUOTES, 'UTF-8') ?></td>
-                <td><?= htmlspecialchars($row['dateAdded'] ?? '', ENT_QUOTES, 'UTF-8') ?></td>
-            </tr>
-        <?php endforeach; ?>
-        </tbody>
+    <?php foreach ($stmt as $row): ?>
+        <tr>
+            <td><?= htmlspecialchars($row['name']) ?></td>
+            <td><?= htmlspecialchars($row['email']) ?></td>
+            <td><?= htmlspecialchars($row['phoneType'] ?? '') ?></td>
+            <td><?= htmlspecialchars($row['phone'] ?? '') ?></td>
+            <td><?= htmlspecialchars($row['contactType'] ?? '') ?></td>
+            <td><?= htmlspecialchars($row['dateAdded']) ?></td>
+        </tr>
+    <?php endforeach; ?>
+</tbody>
     </table>
 </main>
 
