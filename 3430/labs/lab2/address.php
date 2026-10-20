@@ -1,6 +1,6 @@
 <?php
-// include class and start session
-
+require_once __DIR__ . '/includes/class_contact.php';
+session_start();
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -29,6 +29,8 @@
     <div id="center-container">
       <h2>Entries</h2>
       <!-- var dump session contacts -->
+      <? php var_dump($_SESSION['contacts'] ?? []); ?>
+
     </div>
     <div id="right-side-container"></div>
   </main>
