@@ -1,0 +1,11 @@
+
+{
+  "compilerOptions": {
+    "target": "ES2020",
+    "module": "preserve",
+    "strict": true,
+    "sourceMap": false,
+    "declaration": false,
+    "declarationMap": false
+  }
+}
