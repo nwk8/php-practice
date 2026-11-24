@@ -1,5 +1,10 @@
-function PokeCard() {
-    let dexNumber: number = 1;
+import '../styles/PokeCard.css';
+
+interface PokeCardProps {
+    dexNumber: number;
+}
+
+function PokeCard({ dexNumber }: PokeCardProps) {
 
     return (
         <div className="PokeCard">

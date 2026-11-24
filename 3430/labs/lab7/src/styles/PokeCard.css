@@ -1,0 +1,12 @@
+.PokeCard {
+  border: 2px solid pink;
+  border-radius: 10px;
+  width: 15em;
+  padding: 1em;
+  text-align: center;
+  background-color: white;
+}
+
+.PokeCard img {
+  width: 10em;
+}
