@@ -1,0 +1,16 @@
+.Lights {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 1em;
+}
+
+.Lights button {
+  font-size: 1.5rem;
+  padding: 1em;
+}
+
+.Lights h2 {
+  color: deeppink;
+}
