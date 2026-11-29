@@ -1,0 +1,30 @@
+.SearchForm {
+    display: flex;
+    justify-content: center;
+    margin: 1em;
+    gap: 0.5rem;
+}
+
+.SearchForm input,
+.SearchForm button {
+    font-size: 0.9rem;
+    padding: 0.75em;
+    border-radius: 0.35em;
+    border: 2px solid var(--border-color);
+}
+
+.SearchForm button {
+    cursor: pointer;
+    color: white;
+    background-color: var(--main-click-color);
+    border-color: var(--main-click-hover);
+    font-weight: 600;
+    padding: 0.75em 2em;
+}
+
+.SearchForm button:hover {
+    background-color: var(--main-click-hover);
+    /* I have *no* idea why we have this line here, but...
+     * it was in the old version, so... *shrug*. */
+    appearance: none;
+}
