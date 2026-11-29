@@ -1,6 +1,6 @@
 
 import './styles/SearchForm.css';
-import { useState } from 'react';
+import { useState, type FormEvent } from 'react';
 
 type SearchFormProps = {
     onSearch: (search: string) => void;
@@ -9,7 +9,7 @@ type SearchFormProps = {
 export default function SearchForm({ onSearch }: SearchFormProps) {
     const [search, setSearch] = useState('');
 
-    function handleSubmit(event: React.SubmitEvent<HTMLFormElement>) {
+    function handleSubmit(event: FormEvent<HTMLFormElement>) {
         event.preventDefault();
         onSearch(search);
         setSearch('');
