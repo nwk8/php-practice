@@ -1,0 +1,47 @@
+
+name: Build Lab 9
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - '3430/labs/lab9-build/**'
+      - '.github/workflows/build-lab9.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: 3430/labs/lab9-build/package-lock.json
+
+      - name: Install dependencies
+        working-directory: 3430/labs/lab9-build
+        run: npm ci
+
+      - name: Build React application
+        working-directory: 3430/labs/lab9-build
+        run: npm run build
+
+      - name: Copy build into Lab 9 deployment folder
+        run: |
+          mkdir -p 3430/labs/lab9
+          cp -a 3430/labs/lab9-build/dist/. 3430/labs/lab9/
+
+      - name: Commit built application
+        uses: stefanzweifel/git-auto-commit-action@v5
+        with:
+          commit_message: "Build Lab 9 React application"
+          file_pattern: '3430/labs/lab9/**'
