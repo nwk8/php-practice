@@ -1,11 +1,12 @@
 
-name: Build Lab 9
+name: Build Labs 6 and 9
 
 on:
   push:
     branches:
       - main
     paths:
+      - '3430/labs/lab6/**'
       - '3430/labs/lab9-build/**'
       - '.github/workflows/build-lab9.yml'
 
@@ -27,7 +28,23 @@ jobs:
           cache: npm
           cache-dependency-path: 3430/labs/lab9-build/package-lock.json
 
-      - name: Install dependencies
+      # Build Lab 6
+      - name: Install Lab 6 dependencies
+        working-directory: 3430/labs/lab6
+        run: npm ci
+
+      - name: Compile Lab 6 TypeScript
+        working-directory: 3430/labs/lab6
+        run: npx tsc --project tsconfig.json
+
+      - name: Commit Lab 6 JavaScript
+        uses: stefanzweifel/git-auto-commit-action@v5
+        with:
+          commit_message: "Compile Lab 6 TypeScript"
+          file_pattern: '3430/labs/lab6/lab6.js'
+
+      # Build Lab 9
+      - name: Install Lab 9 dependencies
         working-directory: 3430/labs/lab9-build
         run: npm ci
 
@@ -40,7 +57,7 @@ jobs:
           mkdir -p 3430/labs/lab9
           cp -a 3430/labs/lab9-build/dist/. 3430/labs/lab9/
 
-      - name: Commit built application
+      - name: Commit Lab 9 application
         uses: stefanzweifel/git-auto-commit-action@v5
         with:
           commit_message: "Build Lab 9 React application"
