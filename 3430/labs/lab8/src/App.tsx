@@ -1,6 +1,8 @@
+
 import { useState } from "react";
 import "./styles/App.css";
 import Lights from "./components/Lights";
+import EmojiList from "./components/EmojiList";
 
 function App() {
     const [lightsOn, setLightsOn] = useState<boolean>(true);
@@ -15,6 +17,8 @@ function App() {
                 lightsOn={lightsOn}
                 onToggle={toggleLights}
             />
+
+            <EmojiList lightsOn={lightsOn} />
         </main>
     );
 }
