@@ -2,8 +2,7 @@
 import './styles/SearchContact.css';
 import SearchForm from './SearchForm';
 import ContactGrid from './ContactGrid';
-import { Contact } from '../types/Contact';
-
+import type { Contact } from '../types/Contact';
 export default function SearchContact() {
     function handleSearch(name: string): void {
         console.log('Searched for:', name);
