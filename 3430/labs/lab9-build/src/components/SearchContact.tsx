@@ -1,40 +1,48 @@
 
 import './styles/SearchContact.css';
+import { useCallback, useEffect, useState } from 'react';
 import SearchForm from './SearchForm';
 import ContactGrid from './ContactGrid';
 import type { Contact } from '../types/Contact';
-export default function SearchContact() {
-    function handleSearch(name: string): void {
-        console.log('Searched for:', name);
-    }
 
-    const contacts: Contact[] = [
-        {
-            id: 1,
-            name: "Jamie Mitchell",
-            email: "jamiemitchell@trentu.ca",
-            phone: "(705) 748-1011, 7559",
-            phoneType: "Work",
-            contactTypes: ["coworker"],
-            dateAdded: "2000-07-15",
-        },
-        {
-            id: 2,
-            name: "Matthew Brown",
-            email: "matthewbrown@trentu.ca",
-            contactTypes: ["friend"],
-            dateAdded: "2024-09-17",
-        },
-        {
-            id: 3,
-            name: "Trevor Hill",
-            email: "thill@trentu.ca",
-            phone: "(705) 748-1011, 7559",
-            phoneType: "Work",
-            contactTypes: ["coworker", "friend"],
-            dateAdded: "2022-07-04",
+export default function SearchContact() {
+    const [contacts, setContacts] = useState<Contact[]>([]);
+    const [loading, setLoading] = useState(false);
+    const [error, setError] = useState('');
+
+    const handleSearch = useCallback(async (name: string) => {
+        setLoading(true);
+        setError('');
+
+        try {
+            const url = new URL('./api/contacts', window.location.href);
+
+            if (name.trim()) {
+                url.searchParams.set('search', name.trim());
+            }
+
+            const response = await fetch(url);
+
+            if (!response.ok) {
+                throw new Error(`API error: ${response.status}`);
+            }
+
+            const data: Contact[] = await response.json();
+            setContacts(data);
+        } catch (err) {
+            setError(
+                err instanceof Error
+                    ? err.message
+                    : 'Unable to load contacts.'
+            );
+        } finally {
+            setLoading(false);
         }
-    ];
+    }, []);
+
+    useEffect(() => {
+        void handleSearch('');
+    }, [handleSearch]);
 
     return (
         <div className="SearchContact">
@@ -42,7 +50,15 @@ export default function SearchContact() {
 
             <h2>Contact Entries</h2>
 
-            <ContactGrid contacts={contacts} />
+            {loading && <p>Loading contacts...</p>}
+
+            {error && <p role="alert">{error}</p>}
+
+            {!loading && !error && contacts.length === 0 && (
+                <p>No contacts found.</p>
+            )}
+
+            {!error && <ContactGrid contacts={contacts} />}
         </div>
     );
 }
