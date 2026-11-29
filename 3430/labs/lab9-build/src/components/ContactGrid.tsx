@@ -1,8 +1,7 @@
 
 import './styles/ContactGrid.css';
 import ContactCard from './ContactCard';
-import { Contact } from '../types/Contact';
-
+import type { Contact } from '../types/Contact';
 type ContactGridProps = {
     contacts: Contact[];
 };
