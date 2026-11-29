@@ -4,8 +4,7 @@
  * `library.php` has been upgraded to now include the `json_response` function as well as a small
  * `request_path()` helper that trims the base API URL from the request path.
  */
-require __DIR__ . '/../includes/library.php';
-
+require __DIR__ . '/includes/library.php';
 
 $path = request_path();
 
