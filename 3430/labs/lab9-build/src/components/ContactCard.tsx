@@ -1,15 +1,12 @@
 
 import './styles/ContactCard.css';
-import { Contact } from '../types/Contact';
+import type { Contact } from '../types/Contact';
 
 export default function ContactCard({
-    id,
     name,
     email,
     phone,
     phoneType,
-    contactTypes,
-    dateAdded,
 }: Contact) {
     return (
         <div className="ContactCard">
