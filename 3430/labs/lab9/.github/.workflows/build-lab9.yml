@@ -1,0 +1,60 @@
+
+name: Build Labs 6 and 9
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - '3430/labs/lab6/**'
+      - '3430/labs/lab9-build/**'
+      - '.github/workflows/build-lab9.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: 3430/labs/lab9-build/package-lock.json
+
+      # Build Lab 6
+      - name: Compile Lab 6 TypeScript
+        working-directory: 3430/labs/lab6
+        run: npx --yes --package typescript@5.9.3 tsc --project tsconfig.json
+
+      - name: Commit Lab 6 JavaScript
+        uses: stefanzweifel/git-auto-commit-action@v5
+        with:
+          commit_message: "Compile Lab 6 TypeScript"
+          file_pattern: '3430/labs/lab6/lab6.js'
+
+      # Build Lab 9
+      - name: Install Lab 9 dependencies
+        working-directory: 3430/labs/lab9-build
+        run: npm ci
+
+      - name: Build React application
+        working-directory: 3430/labs/lab9-build
+        run: npm run build
+
+      - name: Copy build into Lab 9 deployment folder
+        run: |
+          mkdir -p 3430/labs/lab9
+          cp -a 3430/labs/lab9-build/dist/. 3430/labs/lab9/
+
+      - name: Commit Lab 9 application
+        uses: stefanzweifel/git-auto-commit-action@v5
+        with:
+          commit_message: "Build Lab 9 React application"
+          file_pattern: '3430/labs/lab9/**'
