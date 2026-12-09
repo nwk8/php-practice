@@ -1,4 +1,3 @@
-
 import Pokedex from './components/Pokedex';
 
 function App() {
@@ -6,7 +5,7 @@ function App() {
 
     return (
         <main>
-            <h1>My Pokédex</h1>
+            <h1>My Pokedex</h1>
             <Pokedex dexNumbers={pokemon} />
         </main>
     );
