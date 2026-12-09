@@ -1,4 +1,4 @@
-import "../styles/PokeCard.css";
+import "./styles/PokeCard.css";
 
 interface PokeCardProps {
   dexNumber: number;
