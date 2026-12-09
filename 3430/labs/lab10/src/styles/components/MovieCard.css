@@ -13,3 +13,11 @@
     font-size: 0.9em;
     opacity: 0.85;
 }
+
+.MovieCard>p {
+    margin-block: 0.8em 0;
+}
+
+.MovieCard a {
+    color: var(--main-blue);
+}
