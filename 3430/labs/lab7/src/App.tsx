@@ -1,20 +1,15 @@
-import "./styles/PokeCard.css";
 
-interface PokeCardProps {
-  dexNumber: number;
+import Pokedex from './components/Pokedex';
+
+function App() {
+    const pokemon = [1, 4, 7, 25, 39, 52, 54, 133, 143, 150];
+
+    return (
+        <main>
+            <h1>My Pokédex</h1>
+            <Pokedex dexNumbers={pokemon} />
+        </main>
+    );
 }
 
-function PokeCard({ dexNumber }: PokeCardProps) {
-  return (
-    <div className="PokeCard">
-      <h2>Pokémon #{dexNumber}</h2>
-
-      <img
-        src={`https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/${dexNumber}.png`}
-        alt={`Pokemon ${dexNumber}`}
-      />
-    </div>
-  );
-}
-
-export default PokeCard;
+export default App;
