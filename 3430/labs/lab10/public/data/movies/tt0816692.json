@@ -1,0 +1,24 @@
+{
+    "title": "Interstellar",
+    "year": 2014,
+    "runtime": 169,
+    "reviewScore": { "average": 8.7, "count": 2586249 },
+    "budget": 165000000,
+    "boxOffice": 764344535,
+    "overview": "In a dystopian future where Earth has become near-uninhabitable, a team of astronauts embark on a mission to find a new home for humanity.",
+    "director": { "id": "nm0634240", "name": "Christopher Nolan" },
+    "actors": [
+        { "id": "nm0000190", "name": "Matthew McConaughey" },
+        { "id": "nm0004266", "name": "Anne Hathaway" },
+        { "id": "nm1567113", "name": "Jessica Chastain" },
+        { "id": "nm0000995", "name": "Ellen Burstyn" },
+        { "id": "nm3237775", "name": "Mackenzie Foy" },
+        { "id": "nm0001475", "name": "John Lithgow" },
+        { "id": "nm3154303", "name": "Timothée Chalamet" },
+        { "id": "nm0654648", "name": "David Oyelowo" },
+        { "id": "nm2180792", "name": "Collette Wolfe" },
+        { "id": "nm0565133", "name": "Francis X. McCarthy" }
+    ],
+    "genres": ["Adventure", "Drama", "Sci-Fi"],
+    "keywords": ["saving the world", "astronaut", "space travel", "father daughter relationship", "wormhole"]
+}

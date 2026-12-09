@@ -1,0 +1,23 @@
+{
+    "title": "The Odyssey",
+    "year": 2026,
+    "runtime": 172,
+    "reviewScore": { "average": 8.5, "count": 395283 },
+    "budget": 250000000,
+    "overview": "After the Trojan War, Odysseus faces a dangerous voyage back to Ithaca, meeting creatures like the Cyclops Polyphemus, Sirens, and Calypso along the way.",
+    "director": { "id": "nm0634240", "name": "Christopher Nolan" },
+    "actors": [
+        { "id": "nm0000354", "name": "Matt Damon" },
+        { "id": "nm4043618", "name": "Tom Holland" },
+        { "id": "nm0004266", "name": "Anne Hathaway" },
+        { "id": "nm6346805", "name": "Travis Scott" },
+        { "id": "nm1500155", "name": "Robert Pattinson" },
+        { "id": "nm3659660", "name": "Corey Hawkins" },
+        { "id": "nm0581711", "name": "Jarreth J. Merz" },
+        { "id": "nm1294002", "name": "Niko Nicotera" },
+        { "id": "nm0680983", "name": "Elliot Page" },
+        { "id": "nm2057036", "name": "Shiloh Fernandez" }
+    ],
+    "genres": ["Action", "Adventure", "Fantasy"],
+    "keywords": ["return from war", "long lost husband", "sea adventure", "trojan horse", "ancient greece"]
+}

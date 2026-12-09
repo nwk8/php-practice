@@ -1,0 +1,24 @@
+{
+    "title": "Dune: Part One",
+    "year": 2021,
+    "runtime": 155,
+    "reviewScore": { "average": 8, "count": 1082992 },
+    "budget": 165000000,
+    "boxOffice": 410668500,
+    "overview": "Paul Atreides arrives on Arrakis after his father accepts the stewardship of the dangerous planet. However, chaos ensues after a betrayal as forces clash to control melange, a precious resource.",
+    "director": { "id": "nm0898288", "name": "Denis Villeneuve" },
+    "actors": [
+        { "id": "nm3154303", "name": "Timothée Chalamet" },
+        { "id": "nm0272581", "name": "Rebecca Ferguson" },
+        { "id": "nm3918035", "name": "Zendaya" },
+        { "id": "nm1209966", "name": "Oscar Isaac" },
+        { "id": "nm0597388", "name": "Jason Momoa" },
+        { "id": "nm0001745", "name": "Stellan Skarsgård" },
+        { "id": "nm0376610", "name": "Stephen McKinley Henderson" },
+        { "id": "nm0000982", "name": "Josh Brolin" },
+        { "id": "nm0000849", "name": "Javier Bardem" },
+        { "id": "nm1004267", "name": "Sharon Duncan-Brewster" }
+    ],
+    "genres": ["Action", "Adventure", "Drama", "Sci-Fi"],
+    "keywords": ["mother son relationship", "mind control", "empire", "sandworm", "based on novel"]
+}

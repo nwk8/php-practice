@@ -1,0 +1,45 @@
+[
+    {
+        "id": "nm0000354",
+        "name": "Matt Damon",
+        "movies": [
+            { "id": "tt0816692", "title": "Interstellar" },
+            { "id": "tt3659388", "title": "The Martian" },
+            { "id": "tt15398776", "title": "Oppenheimer" },
+            { "id": "tt33764258", "title": "The Odyssey" }
+        ]
+    },
+    {
+        "id": "nm3154303",
+        "name": "Timothée Chalamet",
+        "movies": [
+            { "id": "tt0816692", "title": "Interstellar" },
+            { "id": "tt3281548", "title": "Little Women" },
+            { "id": "tt1160419", "title": "Dune: Part One" }
+        ]
+    },
+    {
+        "id": "nm0004266",
+        "name": "Anne Hathaway",
+        "movies": [
+            { "id": "tt0816692", "title": "Interstellar" },
+            { "id": "tt33764258", "title": "The Odyssey" }
+        ]
+    },
+    {
+        "id": "nm3918035",
+        "name": "Zendaya",
+        "movies": [
+            { "id": "tt1160419", "title": "Dune: Part One" },
+            { "id": "tt33764258", "title": "The Odyssey" }
+        ]
+    },
+    {
+        "id": "nm1567113",
+        "name": "Jessica Chastain",
+        "movies": [
+            { "id": "tt0816692", "title": "Interstellar" },
+            { "id": "tt3659388", "title": "The Martian" }
+        ]
+    }
+]

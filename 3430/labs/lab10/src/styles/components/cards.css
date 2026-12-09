@@ -1,0 +1,35 @@
+/* ------------------------------------------------------------------
+ * This file holds styles shared among all types of cards.
+ * ------------------------------------------------------------------ */
+
+.card {
+    box-sizing: border-box;
+
+    width: var(--card-width, 18rem);
+    height: var(--card-height, 15rem);
+
+    padding: 1em;
+    margin: 1em;
+
+    color: white;
+    background-color: var(--dark-blue);
+    border: 0.2em solid var(--main-gold);
+    border-radius: 0.4em;
+}
+
+/* Override default heading sizes; they're a little big: */
+.card>h2 {
+    font-size: 1.4em;
+}
+
+.card>h3 {
+    font-size: 1.15em;
+}
+
+/* When the header is the first thing, remove extra borders: */
+.card>h2:first-child,
+.card>h3:first-child,
+.card>hgroup:first-child>h2,
+.card>hgroup:first-child>h3 {
+    margin-block-start: 0;
+}

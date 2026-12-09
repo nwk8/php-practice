@@ -1,0 +1,24 @@
+{
+    "title": "Little Women",
+    "year": 2019,
+    "runtime": 135,
+    "reviewScore": { "average": 7.7, "count": 287275 },
+    "budget": 40000000,
+    "boxOffice": 220102679,
+    "overview": "In 19th century Massachusetts, the March sisters\u2014Meg, Jo, Beth, and Amy\u2014on the threshold of womanhood, go through many ups and downs in life and endeavor to make important decisions about their futures.",
+    "director": { "id": "nm1950086", "name": "Greta Gerwig" },
+    "actors": [
+        { "id": "nm1519680", "name": "Saoirse Ronan" },
+        { "id": "nm0914612", "name": "Emma Watson" },
+        { "id": "nm6073955", "name": "Florence Pugh" },
+        { "id": "nm7340546", "name": "Eliza Scanlen" },
+        { "id": "nm0000368", "name": "Laura Dern" },
+        { "id": "nm3154303", "name": "Timothée Chalamet" },
+        { "id": "nm0504832", "name": "Tracy Letts" },
+        { "id": "nm0644022", "name": "Bob Odenkirk" },
+        { "id": "nm3584268", "name": "James Norton" },
+        { "id": "nm0308039", "name": "Louis Garrel" }
+    ],
+    "genres": ["Drama", "Romance"],
+    "keywords": ["aspiring writer", "mother daughter relationship", "poverty", "sister sister relationship", "based on novel"]
+}

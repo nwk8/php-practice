@@ -1,0 +1,11 @@
+.StarRating>p {
+    margin: 0;
+}
+
+.StarRating img {
+    display: inline;
+    box-sizing: border-box;
+    height: 0.9em;
+    width: 0.9em;
+    margin-inline-start: 0.15em;
+}

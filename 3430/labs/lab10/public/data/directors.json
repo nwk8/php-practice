@@ -1,0 +1,36 @@
+[
+    {
+        "id": "nm0634240",
+        "name": "Christopher Nolan",
+        "movies": [
+            { "id": "tt0816692", "title": "Interstellar" },
+            { "id": "tt15398776", "title": "Oppenheimer" },
+            { "id": "tt33764258", "title": "The Odyssey" }
+        ]
+    },
+    {
+        "id": "nm0898288",
+        "name": "Denis Villeneuve",
+        "movies": [
+            { "id": "tt1856101", "title": "Blade Runner: 2049" },
+            { "id": "tt1160419", "title": "Dune: Part One" }
+        ]
+    },
+    {
+        "id": "nm0000631",
+        "name": "Ridley Scott",
+        "movies": [
+            { "id": "tt0083658", "title": "Blade Runner" },
+            { "id": "tt3659388", "title": "The Martian" }
+        ]
+    },
+        {
+        "id": "nm1950086",
+        "name": "Greta Gerwig",
+        "movies": [
+            { "id": "tt3281548", "title": "Little Women" },
+            { "id": "tt4925292", "title": "Ladybird" },
+            { "id": "tt1517268", "title": "Barbie" }
+        ]
+    }
+]

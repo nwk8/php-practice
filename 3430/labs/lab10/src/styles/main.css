@@ -1,0 +1,57 @@
+/* https://dribbble.com/shots/5749925--03-Blockbuster-UI-UX-Design */
+/* https://dribbble.com/shots/5749891--02-Blockbuster-UI-UX-Design */
+
+@font-face {
+    font-family: "ITC Machine";
+    font-weight: 500;
+    /* Font downloaded from: https://freefonts.co/fonts/itc-machine-medium */
+    src: url("../assets/ITC\ Machine\ Medium.otf") format("opentype");
+}
+
+:root {
+    --main-blue: #0e3da4;
+    --dark-blue: #0d3273;
+    --main-gold: #f7a403;
+
+    font-family: Arial, sans-serif;
+    font-size: 1.2em;
+
+    color: white;
+    background-color: var(--main-blue);
+}
+
+body {
+    margin: 0;
+    padding: 0;
+}
+
+h1 {
+    font-family: "ITC Machine", sans-serif;
+    font-weight: 500;
+    font-size: 2.5em;
+    color: var(--main-gold);
+}
+
+a {
+    color: var(--main-gold);
+    text-decoration: underline 1px var(--main-gold);
+}
+
+a:hover {
+    text-decoration-thickness: 2px;
+}
+
+.card-grid {
+    --card-width: 18rem;
+    --card-height: 15rem;
+
+    display: grid;
+    gap: 1em;
+    grid-template-columns: repeat(auto-fill, var(--card-width));
+    grid-auto-rows: var(--card-height);
+}
+
+.card-grid>.card {
+    /* Use grid gap instead of margins: */
+    margin: 0;
+}

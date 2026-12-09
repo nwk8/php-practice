@@ -1,0 +1,24 @@
+{
+    "title": "Oppenheimer",
+    "year": 2023,
+    "runtime": 180,
+    "reviewScore": { "average": 8.2, "count": 1083855 },
+    "budget": 100000000,
+    "boxOffice": 975811333,
+    "overview": "A dramatization of the life story of J. Robert Oppenheimer, the physicist who had a large hand in the development of the atomic bombs that brought an end to World War II.",
+    "director": { "id": "nm0634240", "name": "Christopher Nolan" },
+    "actors": [
+        { "id": "nm0614165", "name": "Cillian Murphy" },
+        { "id": "nm1289434", "name": "Emily Blunt" },
+        { "id": "nm0000354", "name": "Matt Damon" },
+        { "id": "nm0000375", "name": "Robert Downey Jr." },
+        { "id": "nm2403277", "name": "Alden Ehrenreich" },
+        { "id": "nm0342241", "name": "Scott Grimes" },
+        { "id": "nm0164809", "name": "Jason Clarke" },
+        { "id": "nm0463282", "name": "Kurt Koehler" },
+        { "id": "nm0001282", "name": "Tony Goldwyn" },
+        { "id": "nm0332944", "name": "John Gowans" }
+    ],
+    "genres": ["Biography", "Drama", "History"],
+    "keywords": ["manhattan project", "nuclear physicist", "american politics", "los alamos new mexico", "atomic bomb"]
+}

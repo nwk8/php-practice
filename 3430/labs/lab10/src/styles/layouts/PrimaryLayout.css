@@ -1,0 +1,45 @@
+.PrimaryLayout {
+    display: grid;
+    min-height: 100dvh;
+    grid-template:
+        'head' max-content
+        'main' 1fr
+        'foot' max-content / 1fr;
+}
+
+/*
+ * Things inside of `:where()` do not contribute to specificity. This is good
+ * for creating a set of general "base" styles that are easy to override later
+ * without needing to wrestle with specificity or ordering.
+ *
+ * https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:where
+ */
+
+:where(.PrimaryLayout)>* {
+    padding: 1em 1.5em;
+}
+
+:where(.PrimaryLayout)>header,
+:where(.PrimaryLayout)>footer {
+    color: white;
+    background-color: var(--dark-blue);
+}
+
+:where(.PrimaryLayout)>header {
+    display: flex;
+    gap: 2em;
+    align-items: center;
+    justify-content: space-between;
+
+    background-image: radial-gradient(100% 110% at 10% -25%, var(--main-blue), var(--dark-blue));
+    border-bottom: 1px solid white;
+}
+
+:where(.PrimaryLayout)>footer {
+    text-align: center;
+    border-top: 1px solid white;
+}
+
+:where(.PrimaryLayout)>main>h1 {
+    text-align: center;
+}

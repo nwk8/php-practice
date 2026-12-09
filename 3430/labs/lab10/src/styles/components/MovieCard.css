@@ -1,0 +1,15 @@
+@import url('./cards.css');
+
+.MovieCard>hgroup {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+}
+
+.MovieCard>hgroup p {
+    margin-block: 0;
+    margin-inline-start: 1em;
+    font-style: italic;
+    font-size: 0.9em;
+    opacity: 0.85;
+}

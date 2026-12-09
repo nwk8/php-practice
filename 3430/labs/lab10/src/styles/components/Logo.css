@@ -1,0 +1,17 @@
+.Logo {
+    display: flex;
+    align-items: center;
+    font-size: 2.1rem;
+}
+
+.Logo>img {
+    width: 1.45em;
+    height: 1.45em;
+    transform: rotate(-7deg);
+}
+
+.Logo>p {
+    margin: 0;
+    font-family: "ITC Machine", sans-serif;
+    color: var(--main-gold);
+}

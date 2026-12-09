@@ -1,0 +1,38 @@
+[
+    {
+        "id": "tt0816692",
+        "title": "Interstellar",
+        "year": 2011,
+        "reviewScore": { "average": 8.7, "count": 2586249 }
+    },
+    {
+        "id": "tt3659388",
+        "title": "The Martian",
+        "year": 2015,
+        "reviewScore": { "average": 8, "count": 1024770 }
+    },
+    {
+        "id": "tt3281548",
+        "title": "Little Women",
+        "year": 2019,
+        "reviewScore": { "average": 7.7, "count": 287275 }
+    },
+    {
+        "id": "tt1160419",
+        "title": "Dune: Part One",
+        "year": 2021,
+        "reviewScore": { "average": 8, "count": 1082992 }
+    },
+    {
+        "id": "tt15398776",
+        "title": "Oppenheimer",
+        "year": 2023,
+        "reviewScore": { "average": 8.2, "count": 1083855 }
+    },
+    {
+        "id": "tt33764258",
+        "title": "The Odyssey",
+        "year": 2026,
+        "reviewScore": { "average": 8.5, "count": 395283 }
+    }
+]

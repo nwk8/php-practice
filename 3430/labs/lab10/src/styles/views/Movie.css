@@ -1,0 +1,31 @@
+.Movie {
+    display: grid;
+    gap: 1.8rem;
+    grid-template: auto / 18rem auto;
+}
+
+.Movie .poster {
+    box-sizing: border-box;
+    width: 100%;
+    height: auto;
+}
+
+.Movie hgroup.title {
+    margin-block-end: 1rem;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+}
+
+.Movie hgroup.title>h1,
+.Movie hgroup.title>p {
+    text-align: left;
+    margin-block: 0;
+}
+
+.Movie hgroup.title>p {
+    opacity: 0.85;
+    font-size: 0.9em;
+    font-style: italic;
+    margin-inline-start: 1.5rem;
+}
