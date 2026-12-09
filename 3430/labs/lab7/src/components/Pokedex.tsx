@@ -1,4 +1,3 @@
-
 import PokeCard from './PokeCard';
 import '../styles/Pokedex.css';
 
